@@ -73,12 +73,11 @@
                 $(this).next('.depth-02').toggleClass('active');
             });
 
-            var $header = $('.header .inner .header-box');
+            var $header = $('.header');
 
             $(window).on('scroll', function () {
                 var scrollBar = $(this).scrollTop();
 
-                // header 클래스 토글
                 if (scrollBar > 850) {
                     $header.addClass('active');
                 } else {
@@ -367,6 +366,7 @@
                     <div class="swiper-slide"><img src="img/M4.jpg" alt="원일레븐 퍼커 토트 라지"></div>
                     <div class="swiper-slide"><img src="img/M10.jpg" alt="나나착용 토크 포켓 토트 피콜로"></div>
                     <div class="swiper-slide"><img src="img/M8.jpg" alt="토크 와이드 슬림 숄더 미듐"></div>
+                    <div class="swiper-slide"><img src="img/M11.jpg" alt="나나 착용 토크 포켓 숄더 스몰"></div>
                 </div><!-- swiper-wrapper -->
                 <div class="swiper-pagination"></div>
             </div><!-- swiper mainSwiper end -->
