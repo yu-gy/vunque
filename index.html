@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>vunque</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="css/index.scss">
+    <link rel="stylesheet" href="css/index.css">
+    <script src="lib/gsap.min.js"></script>
+    <script src="lib/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        window.onload = () => {
+
+            document.querySelectorAll('a').forEach(a => {
+                a.addEventListener('click', e => {
+                    e.preventDefault();
+                });
+            });
+
+            $(window).on('pointermove', moveCursor);
+            $('.vwd .swiper-slide:not(:last-child').on('pointermove', moveCursor);
+
+            function moveCursor(e) {
+                $('.cursor').css({
+                    left: e.pageX,
+                    top: e.pageY
+                });
+            }
+
+            $('.vwd .swiper-slide:not(:last-child').mouseenter(function () {
+                $('.cursor').addClass('active');
+            });
+            $('.vwd .swiper-slide:not(:last-child').mouseleave(function () {
+                $('.cursor').removeClass('active');
+            });
+
+
+            //banner
+            const track = document.getElementById('bannerTrack');
+            track.innerHTML += track.innerHTML;
+
+            let pos = 0;
+            function animate() {
+                pos -= 1;
+                if (pos <= -track.scrollWidth / 2) {
+                    pos = 0;
+                }
+                track.style.transform = `translate3d(${pos}px, 0, 0)`;
+                requestAnimationFrame(animate);
+            }
+            animate();
+
+
+
+
+            //menu
+            let headerNav = $('.header .nav');
+            let headerGnb = $('.gnb');
+            let depth01 = $('.nav .depth-01');
+            let Menu = $('.header .header-box .menu_img');
+            Menu.on('mouseenter', function () {
+                headerNav.addClass('open');
+            });
+            headerNav.on('mouseleave', function () {
+                headerNav.removeClass('open');
+            });
+            depth01.on('click', function () {
+                $(this).next('.depth-02').toggleClass('active');
+            });
+
+            var $header = $('.header .inner .header-box');
+
+            $(window).on('scroll', function () {
+                var scrollBar = $(this).scrollTop();
+
+                // header 클래스 토글
+                if (scrollBar > 850) {
+                    $header.addClass('active');
+                } else {
+                    $header.removeClass('active');
+                }
+            });
+
+
+            //main
+            var swiper = new Swiper(".mainSwiper", {
+                slidesPerView: 2,
+                loop: true,
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                autoplay: {
+                    delay: 7000,
+                    disableOnInteraction: false
+                },
+                speed: 700,
+            });
+
+
+            //main-item
+            var swiper = new Swiper(".mySwiper", {
+                slidesPerView: 5.5,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 0,
+                    disableOnInteraction: false
+                },
+                speed: 35000,
+            });
+
+
+            //new & best
+            let $newBtn = $('.tap_menu .new_btn');
+            let $bestBtn = $('.tap_menu .best_btn');
+            let $newItem = $('.new .new_wrap');
+            let $bestItem = $('.new .best_wrap');
+
+            $newBtn.css('color', '#0c0c0c');
+            $bestBtn.css('color', '#B8B4B4');
+            $newItem.show();
+            $bestItem.hide();
+
+            $newBtn.on('click', function () {
+                $newBtn.css('color', '#0c0c0c');
+                $bestBtn.css('color', '#B8B4B4');
+                $newItem.show();
+                $bestItem.hide();
+            });
+
+            $bestBtn.on('click', function () {
+                $newBtn.css('color', '#B8B4B4');
+                $bestBtn.css('color', '#0c0c0c');
+                $newItem.hide();
+                $bestItem.show();
+            });
+
+            var swiper = new Swiper(".newSwiper", {
+                slidesPerView: 4,
+                spaceBetween: 30,
+                scrollbar: {
+                    el: ".swiper-scrollbar",
+                },
+                allowSlidePrev: false,
+                on: {
+                    slideChange: function () {
+                        if (this.activeIndex !== 0) {
+                            this.allowSlidePrev = true;
+                        } else {
+                            this.allowSlidePrev = false;
+                        }
+                    },
+                },
+                scrollbar: {
+                    el: ".swiper-scrollbar",
+                    hide: false,
+                },
+            });//new
+
+            var swiper = new Swiper(".bestSwiper", {
+                slidesPerView: 4,
+                spaceBetween: 30,
+                scrollbar: {
+                    el: ".swiper-scrollbar",
+                },
+                allowSlidePrev: false,
+                on: {
+                    slideChange: function () {
+                        if (this.activeIndex !== 0) {
+                            this.allowSlidePrev = true;
+                        } else {
+                            this.allowSlidePrev = false;
+                        }
+                    },
+                },
+                scrollbar: {
+                    el: ".swiper-scrollbar",
+                },
+            });//best
+
+
+
+
+            //man
+            var swiper = new Swiper(".kimSwiper", {
+                slidesPerView: 5.5,
+                spaceBetween: 20,
+                loop: true,
+                autoplay: {
+                    delay: 0,
+                    disableOnInteraction: false
+                },
+                speed: 35000,
+            });
+
+
+            //vwd
+            var swiper = new Swiper(".vwdSwiper", {
+                slidesPerView: 4,
+                spaceBetween: 20,
+                on: {
+                    slideChange: function () {
+                        if (this.activeIndex !== 0) {
+                            this.allowSlidePrev = true;
+                        } else {
+                            this.allowSlidePrev = false;
+                        }
+                    },
+                },
+            });
+
+            //top_button 
+            let $topBtn = $('.top_button .topBtn ');
+
+            $topBtn.on('click', function () {
+                $("html, body").animate({ scrollTop: 0 }, 500);
+            });
+
+            var $allBtn = $('.top_button');
+
+            $(window).on('scroll', function () {
+                var scrollBar = $(this).scrollTop();
+
+                if (scrollBar > 800) {
+                    $allBtn.addClass('active');
+                } else {
+                    $allBtn.removeClass('active');
+                }
+            });
+
+        }; // script end
+    </script>
+</head>
+
+<body>
+    <div class="cursor">
+        <div class="in">
+            <span>Drag</span>
+        </div><!-- in end -->
+    </div><!-- cursor end -->
+
+    <header class="header">
+        <div class="banner">
+            <div class="banner-track" id="bannerTrack">
+                <div class="banner-item">
+                    <p>스웨이드 가방 구매 시, 스웨이드 클리너 증정</p>
+                </div>
+                <div class="banner-item">
+                    <p>vunque Man RELEASE</p>
+                </div>
+                <div class="banner-item">
+                    <p>Today Delivery Only vunque.com</p>
+                </div>
+                <div class="banner-item">
+                    <p>25FW Campaign RELEASE</p>
+                </div>
+                <div class="banner-item">
+                    <p>스웨이드 가방 구매 시, 스웨이드 클리너 증정</p>
+                </div>
+                <div class="banner-item">
+                    <p>vunque Man RELEASE</p>
+                </div>
+                <div class="banner-item">
+                    <p>Today Delivery Only vunque.com</p>
+                </div>
+                <div class="banner-item">
+                    <p>25FW Campaign RELEASE</p>
+                </div>
+            </div><!-- #bannerTrack -->
+        </div><!-- banner end -->
+        </div><!-- swiper mySwiper end -->
+        <div class="inner">
+            <div class="header-box">
+                <h1 class="logo"><a href="#"><img src="img/logo.png" alt="로고"></a></h1>
+                <a href="#" class="menu_img"><img src="img/메뉴.svg" alt="메뉴"></a>
+            </div><!-- heager-box end -->
+            <nav class="nav">
+                <ul class="gnb">
+                    <img src="img/logo.png" alt="로고" class="navlogo">
+                    <li>
+                        <a href="#" class="depth-01">
+                            <span>SHOP</span>
+                        </a>
+                        <ul class="depth-02 active">
+                            <li><a href="#">NEW</a></li>
+                            <li><a href="#">BEST</a></li>
+                            <li><a href="#">EXCLUSIVE</a></li>
+                            <li><a href="#">MAN</a></li>
+                            <li><a href="#">BAG</a></li>
+                            <li><a href="#">WALLET</a></li>
+                            <li><a href="#">STRAP</a></li>
+                            <li><a href="#">ACC</a></li>
+                            <li><a href="#">CLOTHES</a></li>
+                            <li><a href="#">OUTLET</a></li>
+                        </ul><!--depth-02 end  -->
+                    </li>
+                    <li>
+                        <a href="#" class="depth-01"><span>ABOUT</span></a>
+                        <ul class="depth-02">
+                            <li><a href="#">BRAND</a></li>
+                            <li><a href="#">STOCKIST</a></li>
+                            <li><a href="#">CONTACT</a></li>
+                        </ul><!--depth-02 end  -->
+                    </li>
+                    <li>
+                        <a href="#" class="depth-01"><span>ARCHIVE</span></a>
+                        <ul class="depth-02">
+                            <li><a href="#">VWD</a></li>
+                            <li><a href="#">COLLECTION</a></li>
+                            <li><a href="#">V MAGAZINE</a></li>
+                        </ul><!--depth-02 end  -->
+                    </li>
+                    <li>
+                        <a href="#" class="depth-01"><span>EVENT</span></a>
+                    </li>
+                    <li>
+                        <a href="#" class="depth-01"><span>CUSTOMER</span></a>
+                        <ul class="depth-02">
+                            <li><a href="#">NOTICE</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Q&A</a></li>
+                            <li><a href="#">A/S</a></li>
+                            <li><a href="#">REVIEW</a></li>
+                        </ul><!--depth-02 end  -->
+                    </li>
+                    <div class="text_box">
+                        <a href="#">
+                            <p>LOGIN</p>
+                        </a>
+                        <a href="#">
+                            <p>ORDER</p>
+                        </a>
+                        <a href="#">
+                            <p>MY PAGE</p>
+                        </a>
+                    </div><!-- text_box end -->
+                    <div class="icon_box">
+                        <a href="#"><img src="img/인스타.svg" alt="인스타아이콘"></a>
+                        <a href="#"><img src="img/유튜브.svg" alt="유튜브아이콘"></a>
+                        <a href="#"><img src="img/블로그.svg" alt="블로그아이콘"></a>
+                    </div><!-- icon_box end -->
+                </ul><!-- gnb end -->
+
+            </nav><!-- nav end -->
+            <div class="right_menu">
+                <p><a href="#">SEARCH</a></p>
+                <p><a href="#">LOGIN</a></p>
+                <p><a href="#">MY PAGE</a></p>
+                <p><a href="#">CART ( 0 )</a></p>
+            </div><!-- right_menu end -->
+        </div><!-- inner end -->
+    </header> <!-- header end -->
+
+    <div class="wrap">
+        <div class="main">
+            <div class="swiper mainSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><img src="img/M7.jpg" alt="나나착용 퍼펙 플랩 체인 숄더 미듐"></div>
+                    <div class="swiper-slide"><img src="img/M2.jpg" alt="퍼펙 버튼 업 패딩 토트 미듐"></div>
+                    <div class="swiper-slide"><img src="img/M3.jpg" alt="나나착용 원일레븐 스윙 숄더 미듐"></div>
+                    <div class="swiper-slide"><img src="img/M4.jpg" alt="원일레븐 퍼커 토트 라지"></div>
+                    <div class="swiper-slide"><img src="img/M10.jpg" alt="나나착용 토크 포켓 토트 피콜로"></div>
+                    <div class="swiper-slide"><img src="img/M8.jpg" alt="토크 와이드 슬림 숄더 미듐"></div>
+                </div><!-- swiper-wrapper -->
+                <div class="swiper-pagination"></div>
+            </div><!-- swiper mainSwiper end -->
+        </div><!-- main end -->
+        <div class="main_item">
+            <div class="main_text">
+                <p>25F/W Campaign with NANA</p>
+                <a href="#"><span>VIEW MORE</span></a>
+            </div><!--main_text  end-->
+            <div class="swiper mySwiper">
+                <div class="swiper-wrapper" id="nana">
+                    <div class="swiper-slide">
+                        <img src="img/NN1_HalfmoonAttacheShoulderS.png" alt="하프문 아타쉬 숄더 스몰">
+                        <div class="item_text">
+                            <p>Halfmoon Attache Shoulder S <br />(하프문 아타쉬 숄더 스몰)</p>
+                            <span>295,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN2_ToquePocketShoulderS.png" alt="토크 포켓 숄더 스몰">
+                        <div class="item_text">
+                            <p>Toque Pocket Shoulder S <br />(토크 포켓 숄더 스몰)</p>
+                            <span>295,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN3_ToquePocketTotePiccolo.png" alt="토크 포켓 토트 피콜로">
+                        <div class="item_text">
+                            <p>Toque Pocket Tote Piccolo <br />(토크 포켓 토트 피콜로)</p>
+                            <span>275,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN4_PerfecFlapChainShoulderM.png" alt="퍼펙 플랩 체인 숄더 미듐">
+                        <div class="item_text">
+                            <p>Perfec Flap Chain Shoulder M <br />(퍼펙 플랩 체인 숄더 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN5_HalfmoonGroovyHoboL.png" alt="하프문 그루비 호보 라지">
+                        <div class="item_text">
+                            <p>Halfmoon Groovy Hobo L <br />(하프문 그루비 호보 라지)</p>
+                            <span>395,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN6_OneElevenDumboBostonM.png" alt="원일레븐 덤보 보스턴 미듐">
+                        <div class="item_text">
+                            <p>One Eleven Dumbo Boston M <br />(원일레븐 덤보 보스턴 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                    <div class="swiper-slide">
+                        <img src="img/NN1_HalfmoonAttacheShoulderS.png" alt="하프문 아타쉬 숄더 스몰">
+                        <div class="item_text">
+                            <p>Halfmoon Attache Shoulder S <br />(하프문 아타쉬 숄더 스몰)</p>
+                            <span>295,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN2_ToquePocketShoulderS.png" alt="토크 포켓 숄더 스몰">
+                        <div class="item_text">
+                            <p>Toque Pocket Shoulder S <br />(토크 포켓 숄더 스몰)</p>
+                            <span>295,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN3_ToquePocketTotePiccolo.png" alt="토크 포켓 토트 피콜로">
+                        <div class="item_text">
+                            <p>Toque Pocket Tote Piccolo <br />(토크 포켓 토트 피콜로)</p>
+                            <span>275,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN4_PerfecFlapChainShoulderM.png" alt="퍼펙 플랩 체인 숄더 미듐">
+                        <div class="item_text">
+                            <p>Perfec Flap Chain Shoulder M <br />(퍼펙 플랩 체인 숄더 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN5_HalfmoonGroovyHoboL.png" alt="하프문 그루비 호보 라지">
+                        <div class="item_text">
+                            <p>Halfmoon Groovy Hobo L <br />(하프문 그루비 호보 라지)</p>
+                            <span>395,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/NN6_OneElevenDumboBostonM.png" alt="원일레븐 덤보 보스턴 미듐">
+                        <div class="item_text">
+                            <p>One Eleven Dumbo Boston M <br />(원일레븐 덤보 보스턴 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                </div><!--swiper-wrapper #nana end-->
+            </div><!-- swiper mySwiper end -->
+        </div><!--main_item end-->
+
+        <div class="new">
+            <ul class="tap_menu">
+                <li class="new_btn"><a href="#">NEW</a></li>
+                <li class="best_btn"><a href="#">BEST</a></li>
+            </ul><!-- tap_menu -->
+            <div class="new_wrap">
+                <div class="swiper newSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="img/N1_OneElevenPuckerToteL.png" alt="원일레븐 퍼커 토트 라지">
+                            <div class="text_box">
+                                <p>One Eleven Pucker Tote L (원일레븐 퍼커 토트 라지)</p>
+                                <span>495,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/N2_One ElevenSwingShoulderM.png" alt="원일레븐 스윙 숄더">
+                            <div class="text_box">
+                                <p>One Eleven Swing Shoulder M (원일레븐 스윙 숄더)</p>
+                                <span>355,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/N3_PerfecButtonUpPaddingToteM.png" alt="퍼펙 버튼 업 패딩 토트 미듐">
+                            <div class="text_box">
+                                <p>Perfec Button Up Padding Tote M <br />(퍼펙 버튼 업 패딩 토트 미듐)</p>
+                                <span>215,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/N4_PerfecButtonUpPaddingTwoWayShoulderL.png" alt="퍼펙 버튼 업 패딩 투웨이 숄더 라지">
+                            <div class="text_box">
+                                <p>Perfec Button Up Padding Two Way Shoulder L
+                                    <br />(퍼펙 버튼 업 패딩 투웨이 숄더 라지)
+                                </p>
+                                <span>235,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/N5_PerfecButtonUpPaddingCardWallet.png" alt="퍼펙 버튼 업 패딩 카드지갑">
+                            <div class="text_box">
+                                <p>Perfec Button Up Padding Card Wallet <br /> (퍼펙 버튼 업 패딩 카드지갑)</p>
+                                <span>115,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/N6_OccamRingSquareHalfWallet.png" alt="오캄 링 스퀘어 반지갑">
+                            <div class="text_box">
+                                <p>Occam Ring Square Half Wallet (오캄 링 스퀘어 반지갑)</p>
+                                <span>115,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <div class="more_btn"><strong>MORE ITEM</strong></div>
+                        </div><!-- swiper-slide end -->
+                    </div><!-- swiper-wrapper end -->
+                    <div class="swiper-scrollbar"></div>
+                </div><!-- swiper newSwiper end -->
+            </div><!--new_wrap end  -->
+
+
+            <div class="best_wrap">
+                <div class="swiper bestSwiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <img src="img/B1_ToquePocketTotePiccolo.png" alt="토크 포켓 토트 피콜로">
+                            <div class="text_box">
+                                <p>Toque Pocket Tote Piccolo (토크 포켓 토트 피콜로)</p>
+                                <span>275,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/B2_HeyDoublePocketBackpackM.png" alt="헤이 더블 포켓 백팩 미듐">
+                            <div class="text_box">
+                                <p>Hey Double Pocket Backpack M (헤이 더블 포켓 백팩 미듐)</p>
+                                <span>215,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/B3_HalfmoonBaggySuedeHoboL.png" alt="하프문 배기 스웨이드 호보 라지">
+                            <div class="text_box">
+                                <p>Halfmoon Baggy Suede Hobo L <br />(하프문 배기 스웨이드 호보 라지)</p>
+                                <span>395,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/B4_ToquetoteS.png" alt="토크 토트 스몰">
+                            <div class="text_box">
+                                <p>Toque tote S (토크 토트 스몰)</p>
+                                <span>285,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/B5_ToqueHermitCrossS.png" alt="토크 헐밋 크로스 스몰">
+                            <div class="text_box">
+                                <p>Toque Hermit Cross S (토크 헐밋 크로스 스몰)</p>
+                                <span>215,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <img src="img/B6_HalfmoonTwo BlockSuedeToteS.png" alt="하프문 투 블럭 스웨이드 토트 스몰">
+                            <div class="text_box">
+                                <p>Halfmoon Two Block Suede Tote S <br />(하프문 투 블럭 스웨이드 토트 스몰)</p>
+                                <span>335,000원</span>
+                                <div class="icon">
+                                    <img src="img/웹장바구니.svg" alt="장바구니아이콘">
+                                    <img src="img/찜.svg" alt="찜아이콘">
+                                </div><!-- icon end -->
+                            </div><!--text_box end  -->
+                        </div><!-- swiper-slide end -->
+                        <div class="swiper-slide">
+                            <div class="more_btn"><strong>MORE ITEM</strong></div>
+                        </div><!-- swiper-slide end -->
+                    </div><!-- swiper-wrapper end -->
+                    <div class="swiper-scrollbar"></div>
+                </div><!-- swiper bestSwiper end -->
+            </div><!-- best_wrap end -->
+        </div><!-- new end -->
+        <div class="man">
+            <div class="man-line">
+                <div class="left">
+                    <h2>분크 맨즈 라인 런칭</h2>
+                    <img src="img/logo.svg" alt="맨즈라인로고">
+                    <p>MAN</p>
+                    <img src="img/man.png" alt="분크맨즈라인이미지">
+                </div><!-- left end -->
+                <div class="right">
+                    <img src="img/kim.png" alt="KIM WON JOONG">
+                    <div class="main_text">
+                        <p>25F/W MAN LINE with KIM WON JOONG</p>
+                        <a href="#"><span>VIEW MORE</span></a>
+                    </div><!--main_text  end-->
+                </div><!-- right end -->
+            </div><!-- man-line end -->
+            <div class="swiper kimSwiper">
+                <div class="swiper-wrapper" id="kim">
+                    <div class="swiper-slide">
+                        <img src="img/K1_HeyDoublePocketCrossS.png" alt="헤이 더블 포켓 크로스 스몰">
+                        <div class="item_text">
+                            <p>Hey Double Pocket Cross S <br />(헤이 더블 포켓 크로스 스몰)</p>
+                            <span>235,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K2_HeyPocketEasyCrossS.png" alt="헤이 포켓 이지 크로스 스몰">
+                        <div class="item_text">
+                            <p>Hey Pocket Easy Cross S <br />(헤이 포켓 이지 크로스 스몰)</p>
+                            <span>195,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K3_ToqueCabinCrewBackpackL.png" alt="토크 캐빈 크루 백팩 라지">
+                        <div class="item_text">
+                            <p>Toque Cabin Crew Backpack L <br />(토크 캐빈 크루 백팩 라지)</p>
+                            <span>395,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                    <div class="swiper-slide">
+                        <img src="img/K4_HeyDoublePocketHoboS.png" alt="헤이 더블 포켓 호보 스몰">
+                        <div class="item_text">
+                            <p>Hey Double Pocket Hobo S<br />(헤이 더블 포켓 호보 스몰)</p>
+                            <span>215,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K5_HeyDoublePocketHoboM.png" alt="퍼펙 멀티 포켓 크로스 미듐">
+                        <div class="item_text">
+                            <p>Perfec Multi Pocket Cross M<br />(퍼펙 멀티 포켓 크로스 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K6_PerfecWideEssenceCardwallet.png" alt="퍼펙 와이드 에센스 카드지갑">
+                        <div class="item_text">
+                            <p>Perfec Wide Essence Card wallet<br />(퍼펙 와이드 에센스 카드지갑)</p>
+                            <span>85,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                    <div class="swiper-slide">
+                        <img src="img/K1_HeyDoublePocketCrossS.png" alt="헤이 더블 포켓 크로스 스몰">
+                        <div class="item_text">
+                            <p>Hey Double Pocket Cross S <br />(헤이 더블 포켓 크로스 스몰)</p>
+                            <span>235,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K2_HeyPocketEasyCrossS.png" alt="헤이 포켓 이지 크로스 스몰">
+                        <div class="item_text">
+                            <p>Hey Pocket Easy Cross S <br />(헤이 포켓 이지 크로스 스몰)</p>
+                            <span>195,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K3_ToqueCabinCrewBackpackL.png" alt="토크 캐빈 크루 백팩 라지">
+                        <div class="item_text">
+                            <p>Toque Cabin Crew Backpack L <br />(토크 캐빈 크루 백팩 라지)</p>
+                            <span>395,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                    <div class="swiper-slide">
+                        <img src="img/K4_HeyDoublePocketHoboS.png" alt="헤이 더블 포켓 호보 스몰">
+                        <div class="item_text">
+                            <p>Hey Double Pocket Hobo S<br />(헤이 더블 포켓 호보 스몰)</p>
+                            <span>215,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K5_HeyDoublePocketHoboM.png" alt="퍼펙 멀티 포켓 크로스 미듐">
+                        <div class="item_text">
+                            <p>Perfec Multi Pocket Cross M<br />(퍼펙 멀티 포켓 크로스 미듐)</p>
+                            <span>375,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide end -->
+                    <div class="swiper-slide">
+                        <img src="img/K6_PerfecWideEssenceCardwallet.png" alt="퍼펙 와이드 에센스 카드지갑">
+                        <div class="item_text">
+                            <p>Perfec Wide Essence Card wallet<br />(퍼펙 와이드 에센스 카드지갑)</p>
+                            <span>85,000원</span>
+                        </div><!-- item_text end -->
+                    </div><!-- swiper-slide -->
+                </div><!--swiper-wrapper #KIM end-->
+            </div><!-- swiper kimSwiper end -->
+        </div><!-- man end -->
+        <div class="vwd">
+            <h3>VWD</h3>
+            <div class="swiper vwdSwiper">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide">
+                        <img src="img/vwd398.jpg" alt="토크 와이드 슬림 숄더 미듐 Dark Brown">
+                        <p>No. 398</p>
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/vwd397.jpg" alt="원일레븐 퍼커 토트 라지 Camel">
+                        <p>No. 397</p>
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/vwd396.jpg" alt="퍼펙 버튼 업 패딩 토트 미듐 Black">
+                        <p>No. 396</p>
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/vwd395.jpg" alt="퍼펙 플랩 체인 숄더 미듐 Plum Wine">
+                        <p>No. 395</p>
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <img src="img/vwd394.jpg" alt="맥파이 고스 스터드 카드지갑 Brown">
+                        <p>No. 394</p>
+                    </div><!-- swiper-slide end -->
+
+                    <div class="swiper-slide">
+                        <div class="more_btn"><strong>MORE VWD</strong></div>
+                    </div><!-- swiper-slide end -->
+                </div><!--swiper-wrapper end  -->
+            </div><!-- swiper vwdSwiper -->
+        </div><!-- vwd -->
+
+        <div class="footer">
+            <ul class="top_text">
+                <li><a href="#">SHOP GUIDE</a></li>
+                <li><a href="#">TERMS OF USE</a></li>
+                <li><a href="#">PRIVACY POLICY</a></li>
+            </ul><!--top_text" end  -->
+            <ul class="bottom_text">
+                <li><strong>주식회사 분크 C. E. O. </strong>석정혜</li>
+                <li><strong>Business Number. </strong>: 687-81-01028</li>
+                <li><strong>Mail-order license.</strong>2018-서울성동-0935</li>
+                <li><strong><a href="#">[사업자정보확인]</a></strong></li>
+                <li><strong>Address. </strong>04791 서울특별시 성동구 광나루로 176 (성수동1가) 9,10층 밤부성수빌딩(성수동1가)</li>
+                <li><strong>TEL. </strong>02-499-1127</li>
+                <li><strong>E-mail. </strong>vunque_official@vunque.com</li>
+            </ul><!--bottom_text end  -->
+        </div><!-- footer end -->
+        <div class="top_button">
+            <a href="#" class="topBtn"><img src="img/탑.svg" alt="상단 이동 아이콘"></a>
+            <a href="#"><img src="img/도움.svg" alt="고객센터 아이콘"></a>
+        </div><!--top_button end  -->
+    </div><!-- wrap end -->
+</body>
+
+</html>
